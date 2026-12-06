@@ -1,6 +1,7 @@
 // a) Karanlık ve açık mod
 const temaDugmesi = document.getElementById('tema-dugmesi');
 
+// AÇIKLAMAM: Düğmeye basıldığında temayı ve düğmenin yazısını değiştirir.
 temaDugmesi.addEventListener('click', () => {
   const karanlikModAcik = document.documentElement.classList.toggle('karanlik-mod');
   if (karanlikModAcik) {
@@ -20,6 +21,7 @@ const mesajAlani = document.getElementById('mesaj');
 const onayAlani = document.getElementById('form-onay');
 const epostaDeseni = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
+// AÇIKLAMAM: İlgili alanın hata mesajını ve hata durumunu günceller.
 function alanHatasiniGuncelle(alan, hataMetni) {
   const hataAlani = document.getElementById(alan.getAttribute('aria-describedby'));
   hataAlani.textContent = hataMetni;
@@ -31,6 +33,7 @@ function alanHatasiniGuncelle(alan, hataMetni) {
   }
 }
 
+// AÇIKLAMAM: Alanın boş olup olmadığını ve karakter sınırını aşıp aşmadığını kontrol eder.
 function metinAlaniniDogrula(alan, deger, bosAlanMesaji) {
   if (!deger) {
     return bosAlanMesaji;
@@ -41,6 +44,7 @@ function metinAlaniniDogrula(alan, deger, bosAlanMesaji) {
   return '';
 }
 
+// AÇIKLAMAM: Ad, e-posta, mesaj ve kullanıcı onayının geçerliliğini kontrol eder.
 function formuDogrula(mesaj) {
   const eposta = epostaAlani.value.trim();
   let epostaHatasi = metinAlaniniDogrula(epostaAlani, eposta, 'E-posta adresinizi yazın.');
@@ -81,6 +85,7 @@ const arastirmaKonulari = [
 let sonKonuIndeksi = -1;
 let gosterilenOneriSayisi = 0;
 
+// AÇIKLAMAM: Rastgele araştırma konusu seçer, önceki konunun tekrarlanmasını engeller ve sayacı artırır.
 konuDugmesi.addEventListener('click', () => {
   const ilkOneri = sonKonuIndeksi === -1;
   const secimSayisi = ilkOneri ? arastirmaKonulari.length : arastirmaKonulari.length - 1;
@@ -105,6 +110,7 @@ const ozetSilDugmesi = document.getElementById('ozet-sil');
 const formDugmesi = document.getElementById('form-dugmesi');
 const formDurumu = document.getElementById('form-durum');
 
+// AÇIKLAMAM: Mesajı textContent kullanarak güvenli şekilde düz metin olarak gösterir.
 function mesajOzetiniGoster(mesaj) {
   const mesajParagrafi = document.createElement('p');
   mesajParagrafi.textContent = mesaj;
@@ -112,6 +118,7 @@ function mesajOzetiniGoster(mesaj) {
   ozetBolumu.hidden = false;
 }
 
+// AÇIKLAMAM: Mesaj özetini siler, özet bölümünü gizler ve kullanıcıya bildirim gösterir.
 function mesajOzetiniSil() {
   ozetIcerik.replaceChildren();
   ozetBolumu.hidden = true;
@@ -119,6 +126,7 @@ function mesajOzetiniSil() {
   adAlani.focus();
 }
 
+// AÇIKLAMAM: Form gönderimini durdurur, bilgileri doğrular ve geçerliyse mesaj özetini göstererek formu temizler.
 function formGonderiminiIsle(olay) {
   olay.preventDefault();
   formDurumu.textContent = '';
