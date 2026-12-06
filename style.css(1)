@@ -1,0 +1,119 @@
+/* 1. Mor ve turuncu renk paleti. */
+:root {
+  --ink: #211832;
+  --muted: #514664;
+  --paper: #fffaf3;
+  --purple: #58249d;
+  --lavender: #eee2ff;
+  --orange-light: #ffdec5;
+  --orange: #ffc18e;
+  --accent: #9b360c;
+  --line: #756687;
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.6 system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--purple); text-underline-offset: .2em; }
+/* 4. Klavye odağı için kalın mor çerçeve. */
+:focus-visible { outline: 4px solid var(--purple); outline-offset: 4px; }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .6rem; background: white; }
+.skip:not(:focus) { transform: translateY(-160%); }
+.wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+.top { border-bottom: 1px solid #e1d6e9; }
+.nav, .nav ul { display: flex; align-items: center; flex-wrap: wrap; }
+.nav { justify-content: space-between; gap: .3rem 1.5rem; padding-block: .7rem; }
+.nav ul { gap: .2rem 1.15rem; list-style: none; margin: 0; padding: 0; }
+.nav a { display: block; padding-block: .4rem; font-weight: 700; }
+.brand { color: var(--ink); font-size: 1.4rem; text-decoration: none; letter-spacing: -.06em; }
+.brand span { color: var(--accent); }
+
+main > section { margin-block: 3.5rem; }
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 5vw, 4rem);
+  background: var(--lavender);
+  border-radius: 2rem;
+}
+.hero-copy { flex: 1; min-width: 0; }
+.hero img { display: block; width: 40%; height: auto; }
+.eyebrow { margin: 0; color: var(--purple); font-weight: 750; }
+h1, h2, h3 { line-height: 1.12; }
+h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.07em; margin: .4rem 0 1.5rem; }
+h2 { font-size: clamp(1.85rem, 4vw, 2.8rem); letter-spacing: -.045em; margin: 0 0 .75rem; }
+h3 { font-size: 1.3rem; margin: 1.8rem 0 .75rem; }
+.bio { max-width: 68ch; color: var(--muted); }
+.button {
+  display: inline-block;
+  align-self: flex-start;
+  border: 0;
+  border-radius: .65rem;
+  background: var(--purple);
+  color: #fff;
+  padding: .7rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button:hover { background: #431875; }
+
+.cards { display: flex; flex-wrap: wrap; gap: .9rem; list-style-type: square; margin: 0; padding: 0; }
+.cards li { flex: 1 1 12rem; padding: 1.25rem 1rem 1.25rem 2rem; border-radius: 1rem; background: var(--orange-light); font-weight: 700; }
+.cards li:nth-child(2) { background: var(--orange); }
+.cards li:nth-child(3) { background: var(--lavender); }
+.cards li::marker { color: var(--purple); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: .75rem; }
+caption { text-align: left; color: var(--muted); margin-bottom: .65rem; }
+th, td { text-align: left; padding: .65rem 1rem; border-bottom: 1px solid #e1d6e9; }
+thead th { background: var(--ink); color: #fff; }
+thead th:first-child { border-top-left-radius: .7rem; }
+thead th:last-child { border-top-right-radius: .7rem; }
+tbody tr:nth-child(even) { background: #f5edf8; }
+
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: var(--orange);
+}
+.contact > div { flex: 1; }
+.contact > div p { max-width: 32ch; }
+form { display: flex; flex-direction: column; flex: 1.35; min-width: 0; }
+label { font-weight: 700; }
+/* 6. Zorunlu alan yıldızlarının turuncu rengi. */
+.required-mark { color: var(--accent); }
+input, textarea {
+  width: 100%;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  padding: .55rem .7rem;
+  margin: .2rem 0 .8rem;
+  font: inherit;
+}
+textarea { resize: vertical; }
+#form-durum { margin: 0; }
+#form-durum:not(:empty) { margin-top: .65rem; }
+footer { color: var(--muted); border-top: 1px solid #e1d6e9; padding-block: 1.2rem; }
+
+/* 2. Telefonlarda başlık boyutu ve kart boşlukları. */
+@media (max-width: 42rem) {
+  h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .wrap { width: calc(100% - 2rem); }
+  main > section { margin-block: 2.25rem; }
+  .hero, .contact { flex-direction: column; align-items: stretch; }
+  .hero img { width: min(100%, 19rem); align-self: center; }
+  .cards { flex-direction: column; gap: .65rem; }
+  .cards li { flex-basis: auto; padding-block: 1rem; }
+  th, td { padding-inline: .55rem; }
+}
