@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420">
+  <title>Toplumsal bağlantılar</title>
+  <rect x="10" y="10" width="460" height="400" rx="42" fill="#321750"/>
+  <g fill="none" stroke="#bc96ee" stroke-width="2" opacity=".7">
+    <circle cx="240" cy="210" r="167"/>
+    <circle cx="240" cy="210" r="132"/>
+    <path d="M240 117 126 279h228Z" stroke-width="4" stroke-dasharray="7 8"/>
+  </g>
+  <g fill="#e8f5b0">
+    <path d="M95 82v28m-14-14h28m270 33v24m-12-12h24M229 353v24m-12-12h24" stroke="#e8f5b0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="240" cy="121" r="62"/>
+  </g>
+  <circle cx="124" cy="281" r="59" fill="#ffe1d3"/>
+  <circle cx="356" cy="281" r="59" fill="#d8b9ff"/>
+  <g fill="#321750">
+    <circle cx="240" cy="104" r="17"/>
+    <path d="M207 147a33 23 0 0 1 66 0Z"/>
+    <circle cx="124" cy="264" r="16"/>
+    <path d="M93 305a31 22 0 0 1 62 0Z"/>
+    <circle cx="356" cy="264" r="16"/>
+    <path d="M325 305a31 22 0 0 1 62 0Z"/>
+  </g>
+</svg>
