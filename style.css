@@ -1,11 +1,13 @@
+/* 1. Mor ve turuncu renk paleti. */
 :root {
   --ink: #211832;
   --muted: #514664;
   --paper: #fffaf3;
   --purple: #58249d;
   --lavender: #eee2ff;
-  --peach: #ffe1d3;
-  --lime: #e8f5b0;
+  --orange-light: #ffdec5;
+  --orange: #ffc18e;
+  --accent: #9b360c;
   --line: #756687;
   color: var(--ink);
   background: var(--paper);
@@ -15,7 +17,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--purple); text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+/* 4. Klavye odağı için kalın mor çerçeve. */
+:focus-visible { outline: 4px solid var(--purple); outline-offset: 4px; }
 .skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .6rem; background: white; }
 .skip:not(:focus) { transform: translateY(-160%); }
 .wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
@@ -25,7 +28,7 @@ a { color: var(--purple); text-underline-offset: .2em; }
 .nav ul { gap: .2rem 1.15rem; list-style: none; margin: 0; padding: 0; }
 .nav a { display: block; padding-block: .4rem; font-weight: 700; }
 .brand { color: var(--ink); font-size: 1.4rem; text-decoration: none; letter-spacing: -.06em; }
-.brand span { color: var(--purple); }
+.brand span { color: var(--accent); }
 
 main > section { margin-block: 3.5rem; }
 .hero {
@@ -61,8 +64,8 @@ h3 { font-size: 1.3rem; margin: 1.8rem 0 .75rem; }
 .button:hover { background: #431875; }
 
 .cards { display: flex; flex-wrap: wrap; gap: .9rem; list-style-type: square; margin: 0; padding: 0; }
-.cards li { flex: 1 1 12rem; padding: 1.25rem 1rem 1.25rem 2rem; border-radius: 1rem; background: var(--peach); font-weight: 700; }
-.cards li:nth-child(2) { background: var(--lime); }
+.cards li { flex: 1 1 12rem; padding: 1.25rem 1rem 1.25rem 2rem; border-radius: 1rem; background: var(--orange-light); font-weight: 700; }
+.cards li:nth-child(2) { background: var(--orange); }
 .cards li:nth-child(3) { background: var(--lavender); }
 .cards li::marker { color: var(--purple); }
 
@@ -80,12 +83,14 @@ tbody tr:nth-child(even) { background: #f5edf8; }
   gap: 1.5rem 3rem;
   padding: clamp(1.25rem, 4vw, 2.75rem);
   border-radius: 1.5rem;
-  background: var(--lime);
+  background: var(--orange);
 }
 .contact > div { flex: 1; }
 .contact > div p { max-width: 32ch; }
 form { display: flex; flex-direction: column; flex: 1.35; min-width: 0; }
 label { font-weight: 700; }
+/* 6. Zorunlu alan yıldızlarının turuncu rengi. */
+.required-mark { color: var(--accent); }
 input, textarea {
   width: 100%;
   color: var(--ink);
@@ -101,12 +106,14 @@ textarea { resize: vertical; }
 #form-durum:not(:empty) { margin-top: .65rem; }
 footer { color: var(--muted); border-top: 1px solid #e1d6e9; padding-block: 1.2rem; }
 
+/* 2. Telefonlarda başlık boyutu ve kart boşlukları. */
 @media (max-width: 42rem) {
+  h1 { font-size: clamp(2rem, 8vw, 3rem); }
   .wrap { width: calc(100% - 2rem); }
   main > section { margin-block: 2.25rem; }
   .hero, .contact { flex-direction: column; align-items: stretch; }
   .hero img { width: min(100%, 19rem); align-self: center; }
-  .cards { flex-direction: column; }
-  .cards li { flex-basis: auto; }
+  .cards { flex-direction: column; gap: .65rem; }
+  .cards li { flex-basis: auto; padding-block: 1rem; }
   th, td { padding-inline: .55rem; }
 }

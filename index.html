@@ -25,7 +25,8 @@
         <h1 id="ad">Adnan Gürkan İlkehan</h1>
         <a class="button" href="https://github.com/agi1505">GitHub profilim</a>
       </div>
-      <img src="gorsel.svg" width="480" height="420" alt="Çizgilerle birbirine bağlanan üç insan figürü">
+      <!-- 5. Sosyal bağları anlatan görsel açıklaması. -->
+      <img src="gorsel.svg" width="480" height="420" alt="Üç insan figürünü birbirine bağlayan kesik çizgiler, insanlar arasındaki toplumsal ilişkileri ve sosyal bağları simgeliyor.">
     </section>
 
     <section id="hakkimda">
@@ -42,15 +43,17 @@
 
     <section id="odevler">
       <h2>Çalışmalarım</h2>
-      <table>
+      <!-- 3. Ödev bağlantıları ortak portfolyo deposuna açılır. -->
+      <p id="odev-baglanti-notu">Ödev başlıkları ortak GitHub portfolyo deposuna açılır.</p>
+      <table aria-describedby="odev-baglanti-notu">
         <caption>Kodlama Okuryazarlığı ders ödevleri</caption>
         <thead><tr><th scope="col">Ödev</th><th scope="col">Konu</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Ödev 1</th><td>Algoritma ve Akış Şeması</td></tr>
-          <tr><th scope="row">Ödev 2</th><td>GitHub İlk Depo</td></tr>
-          <tr><th scope="row">Ödev 3</th><td>Python Hesaplayıcı</td></tr>
-          <tr><th scope="row">Ödev 4</th><td>Fonksiyon ve Listeler</td></tr>
-          <tr><th scope="row">Ödev 5</th><td>HTML/CSS Tanıtım Sayfası</td></tr>
+          <tr><th scope="row">Ödev 1</th><td><a href="https://github.com/agi1505/gep1316-portfolyo">Algoritma ve Akış Şeması</a></td></tr>
+          <tr><th scope="row">Ödev 2</th><td><a href="https://github.com/agi1505/gep1316-portfolyo">GitHub İlk Depo</a></td></tr>
+          <tr><th scope="row">Ödev 3</th><td><a href="https://github.com/agi1505/gep1316-portfolyo">Python Hesaplayıcı</a></td></tr>
+          <tr><th scope="row">Ödev 4</th><td><a href="https://github.com/agi1505/gep1316-portfolyo">Fonksiyon ve Listeler</a></td></tr>
+          <tr><th scope="row">Ödev 5</th><td><a href="https://github.com/agi1505/gep1316-portfolyo">HTML/CSS Tanıtım Sayfası</a></td></tr>
         </tbody>
       </table>
       <a href="https://github.com/agi1505/gep1316-portfolyo">Portfolyo deposunu aç</a>
@@ -59,14 +62,15 @@
     <section class="contact" id="iletisim">
       <div>
         <h2>İletişim</h2>
-        <p id="form-notu">Bu bir deneme formudur. Tüm alanlar zorunludur. Bilgileriniz gönderilmez.</p>
+        <p id="form-notu">Bu bir deneme formudur. Yıldız (*) zorunlu alanı gösterir. Bilgileriniz gönderilmez.</p>
       </div>
       <form aria-describedby="form-notu" onsubmit="event.preventDefault(); document.getElementById('form-durum').textContent = 'Deneme tamamlandı. Mesajınız gönderilmedi.';">
-        <label for="ad-soyad">Ad Soyad</label>
+        <!-- 6. Zorunlu alanlar için görünür yıldızlar. -->
+        <label for="ad-soyad">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
         <input id="ad-soyad" type="text" autocomplete="name" required>
-        <label for="eposta">E-posta</label>
+        <label for="eposta">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
         <input id="eposta" type="email" autocomplete="email" required>
-        <label for="mesaj">Mesaj</label>
+        <label for="mesaj">Mesaj <span class="required-mark" aria-hidden="true">*</span></label>
         <textarea id="mesaj" rows="4" required></textarea>
         <button class="button" type="submit">Gönder</button>
         <p id="form-durum" role="status"></p>
