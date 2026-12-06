@@ -74,21 +74,31 @@
     <section class="contact" id="iletisim">
       <div>
         <h2>İletişim</h2>
-        <p id="form-notu">Bu bir deneme formudur. Yıldız (*) zorunlu alanı gösterir. Bilgileriniz gönderilmez.</p>
+        <p id="form-notu">Adınız ve e-posta adresiniz yalnızca formu doğrulamak için kullanılır. Özet yalnızca mesajınızı gösterir. Form bilgileri sunucuya gönderilmez ve kalıcı olarak saklanmaz. Özet sayfayı yenileyince kaybolur ve “Özeti sil” düğmesiyle de kaldırılabilir.</p>
       </div>
-      <form id="iletisim-formu" aria-describedby="form-notu" novalidate>
+      <form id="iletisim-formu" aria-describedby="form-notu" autocomplete="off" novalidate>
         <!-- 6. Zorunlu alanlar için görünür yıldızlar. -->
         <label for="ad-soyad">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="ad-soyad" type="text" autocomplete="name" required aria-describedby="ad-soyad-hata">
+        <input id="ad-soyad" type="text" maxlength="100" required aria-describedby="ad-soyad-hata">
         <p id="ad-soyad-hata" class="alan-hatasi" aria-live="polite"></p>
         <label for="eposta">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="eposta" type="email" autocomplete="email" required aria-describedby="eposta-hata">
+        <input id="eposta" type="email" maxlength="254" required aria-describedby="eposta-hata">
         <p id="eposta-hata" class="alan-hatasi" aria-live="polite"></p>
         <label for="mesaj">Mesaj <span class="required-mark" aria-hidden="true">*</span></label>
-        <textarea id="mesaj" rows="4" required aria-describedby="mesaj-hata"></textarea>
+        <textarea id="mesaj" rows="4" maxlength="2000" required aria-describedby="mesaj-hata"></textarea>
         <p id="mesaj-hata" class="alan-hatasi" aria-live="polite"></p>
-        <button class="button" type="submit">Gönder</button>
+        <label class="form-onay" for="form-onay">
+          <input id="form-onay" type="checkbox" required aria-describedby="form-onay-hata">
+          <span>Okudum <span class="required-mark" aria-hidden="true">*</span></span>
+        </label>
+        <p id="form-onay-hata" class="alan-hatasi" aria-live="polite"></p>
+        <button id="form-dugmesi" class="button" type="submit" disabled>Özeti göster</button>
         <p id="form-durum" role="status"></p>
+        <section class="mesaj-ozeti" id="mesaj-ozeti" aria-labelledby="ozet-basligi" hidden>
+          <h3 id="ozet-basligi">Mesaj özeti</h3>
+          <div id="ozet-icerik"></div>
+          <button id="ozet-sil" class="button" type="button">Özeti sil</button>
+        </section>
       </form>
     </section>
   </main>

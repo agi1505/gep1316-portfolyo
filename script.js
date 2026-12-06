@@ -17,7 +17,7 @@ const form = document.getElementById('iletisim-formu');
 const adAlani = document.getElementById('ad-soyad');
 const epostaAlani = document.getElementById('eposta');
 const mesajAlani = document.getElementById('mesaj');
-const formDurumu = document.getElementById('form-durum');
+const onayAlani = document.getElementById('form-onay');
 const epostaDeseni = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
 function alanHatasiniGuncelle(alan, hataMetni) {
@@ -31,35 +31,35 @@ function alanHatasiniGuncelle(alan, hataMetni) {
   }
 }
 
-form.addEventListener('submit', (olay) => {
-  olay.preventDefault();
-  formDurumu.textContent = '';
+function metinAlaniniDogrula(alan, deger, bosAlanMesaji) {
+  if (!deger) {
+    return bosAlanMesaji;
+  }
+  if (alan.value.length > alan.maxLength) {
+    return `En fazla ${alan.maxLength} karakter yazın.`;
+  }
+  return '';
+}
 
-  const ad = adAlani.value.trim();
+function formuDogrula(mesaj) {
   const eposta = epostaAlani.value.trim();
-  const mesaj = mesajAlani.value.trim();
+  let epostaHatasi = metinAlaniniDogrula(epostaAlani, eposta, 'E-posta adresinizi yazın.');
 
-  const adHatasi = ad ? '' : 'Adınızı ve soyadınızı yazın.';
-  let epostaHatasi = '';
-  if (!eposta) {
-    epostaHatasi = 'E-posta adresinizi yazın.';
-  } else if (!epostaDeseni.test(eposta) || epostaAlani.validity.typeMismatch) {
+  if (!epostaHatasi && (!epostaDeseni.test(eposta) || epostaAlani.validity.typeMismatch)) {
     epostaHatasi = 'E-posta adresinizi deniz@ornek.com biçiminde yazın.';
   }
-  const mesajHatasi = mesaj ? '' : 'Göndermek istediğiniz mesajı yazın.';
 
-  alanHatasiniGuncelle(adAlani, adHatasi);
+  alanHatasiniGuncelle(adAlani, metinAlaniniDogrula(adAlani, adAlani.value.trim(), 'Adınızı ve soyadınızı yazın.'));
   alanHatasiniGuncelle(epostaAlani, epostaHatasi);
-  alanHatasiniGuncelle(mesajAlani, mesajHatasi);
+  alanHatasiniGuncelle(mesajAlani, metinAlaniniDogrula(mesajAlani, mesaj, 'Mesajınızı yazın.'));
+  alanHatasiniGuncelle(onayAlani, onayAlani.checked ? '' : 'Aydınlatma metnini okuyup Okudum kutusunu işaretleyin.');
 
   const ilkHataliAlan = form.querySelector('[aria-invalid="true"]');
   if (ilkHataliAlan) {
     ilkHataliAlan.focus();
-    return;
   }
-
-  formDurumu.textContent = 'Deneme tamamlandı. Mesajınız gönderilmedi.';
-});
+  return !ilkHataliAlan;
+}
 
 // c) Sosyolojik araştırma konusu üretici
 const konuUretici = document.getElementById('konu-uretici');
@@ -97,3 +97,42 @@ konuDugmesi.addEventListener('click', () => {
 });
 
 konuUretici.hidden = false;
+
+// d) Yalnızca mesajı gösteren geçici özet
+const ozetBolumu = document.getElementById('mesaj-ozeti');
+const ozetIcerik = document.getElementById('ozet-icerik');
+const ozetSilDugmesi = document.getElementById('ozet-sil');
+const formDugmesi = document.getElementById('form-dugmesi');
+const formDurumu = document.getElementById('form-durum');
+
+function mesajOzetiniGoster(mesaj) {
+  const mesajParagrafi = document.createElement('p');
+  mesajParagrafi.textContent = mesaj;
+  ozetIcerik.replaceChildren(mesajParagrafi);
+  ozetBolumu.hidden = false;
+}
+
+function mesajOzetiniSil() {
+  ozetIcerik.replaceChildren();
+  ozetBolumu.hidden = true;
+  formDurumu.textContent = 'Mesaj özeti silindi.';
+  adAlani.focus();
+}
+
+function formGonderiminiIsle(olay) {
+  olay.preventDefault();
+  formDurumu.textContent = '';
+  const mesaj = mesajAlani.value.trim();
+
+  if (!formuDogrula(mesaj)) {
+    return;
+  }
+
+  mesajOzetiniGoster(mesaj);
+  form.reset();
+  formDurumu.textContent = 'Mesaj özeti hazır.';
+}
+
+form.addEventListener('submit', formGonderiminiIsle);
+ozetSilDugmesi.addEventListener('click', mesajOzetiniSil);
+formDugmesi.disabled = false;
