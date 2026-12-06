@@ -117,3 +117,38 @@ footer { color: var(--muted); border-top: 1px solid #e1d6e9; padding-block: 1.2r
   .cards li { flex-basis: auto; padding-block: 1rem; }
   th, td { padding-inline: .55rem; }
 }
+
+/* Ödev 6: JavaScript hazır olana kadar tema düğmesini gizle. */
+#tema-dugmesi[hidden] { display: none; }
+
+/* Karanlık modda mevcut mor ve turuncu paletin koyu yüzeyleri. */
+:root.karanlik-mod {
+  color-scheme: dark;
+  --ink: #fff4e9;
+  --muted: #e0d2e9;
+  --paper: #1b1427;
+  --purple: #d9b9ff;
+  --lavender: #35234b;
+  --orange-light: #42291f;
+  --orange: #50301f;
+  --accent: #ffb781;
+  --line: #b6a3c8;
+  --field: #261b34;
+  --divider: #765b8c;
+}
+
+.karanlik-mod .skip, .karanlik-mod input, .karanlik-mod textarea {
+  background: var(--field);
+}
+
+.karanlik-mod .button, .karanlik-mod thead th {
+  color: var(--paper);
+}
+
+.karanlik-mod .button:hover { background: #edddff; }
+
+.karanlik-mod .top, .karanlik-mod th, .karanlik-mod td, .karanlik-mod footer {
+  border-color: var(--divider);
+}
+
+.karanlik-mod tbody tr:nth-child(even) { background: var(--field); }
