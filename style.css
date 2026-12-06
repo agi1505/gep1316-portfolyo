@@ -166,3 +166,28 @@ footer { color: var(--muted); border-top: 1px solid #e1d6e9; padding-block: 1.2r
 .alan-hatasi:not(:empty) {
   margin: -.6rem 0 .8rem;
 }
+
+/* Ödev 6: Sosyolojik araştırma konusu üretici. */
+.konu-uretici {
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: var(--lavender);
+}
+
+.konu-durumu {
+  margin-top: 1.25rem;
+  padding: .85rem 1rem;
+  border-radius: .65rem;
+  color: var(--ink);
+  background: var(--orange-light);
+}
+
+#konu-metni {
+  margin: 0;
+  font-weight: 700;
+}
+
+#konu-sayaci {
+  margin: .35rem 0 0;
+  color: var(--muted);
+}

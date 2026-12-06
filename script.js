@@ -1,3 +1,4 @@
+// a) Karanlık ve açık mod
 const temaDugmesi = document.getElementById('tema-dugmesi');
 
 temaDugmesi.addEventListener('click', () => {
@@ -11,6 +12,7 @@ temaDugmesi.addEventListener('click', () => {
 
 temaDugmesi.hidden = false;
 
+// b) İletişim formu doğrulaması
 const form = document.getElementById('iletisim-formu');
 const adAlani = document.getElementById('ad-soyad');
 const epostaAlani = document.getElementById('eposta');
@@ -58,3 +60,40 @@ form.addEventListener('submit', (olay) => {
 
   formDurumu.textContent = 'Deneme tamamlandı. Mesajınız gönderilmedi.';
 });
+
+// c) Sosyolojik araştırma konusu üretici
+const konuUretici = document.getElementById('konu-uretici');
+const konuDugmesi = document.getElementById('konu-dugmesi');
+const konuMetni = document.getElementById('konu-metni');
+const konuSayaci = document.getElementById('konu-sayaci');
+
+const arastirmaKonulari = [
+  'Üniversite öğrencilerinin çalışma saatleri kampüs yaşamına katılımlarını nasıl etkiliyor?',
+  'Mahalle sakinleri ortak alanları kullanırken komşularıyla nasıl ilişkiler kuruyor?',
+  'Aile içinde ev işlerinin paylaşımına ilişkin beklentiler kuşaklar arasında nasıl değişiyor?',
+  'Üniversite öğrencileri sosyal medyada kendilerini farklı arkadaş gruplarına nasıl sunuyor?',
+  'Toplu taşıma kullanıcılarının güvenlik algısı yolculuk saatine göre nasıl değişiyor?',
+  'Başka bir şehirden gelen öğrenciler kampüste aidiyet duygusunu nasıl geliştiriyor?',
+  'Öğrenci kulüplerindeki gönüllü faaliyetler yeni arkadaşlıkların kurulmasını nasıl etkiliyor?',
+  'Kütüphane kullanıcıları ortak çalışma alanlarında yazılı olmayan kuralları nasıl öğreniyor?',
+];
+
+let sonKonuIndeksi = -1;
+let gosterilenOneriSayisi = 0;
+
+konuDugmesi.addEventListener('click', () => {
+  const ilkOneri = sonKonuIndeksi === -1;
+  const secimSayisi = ilkOneri ? arastirmaKonulari.length : arastirmaKonulari.length - 1;
+  let secilenIndeks = Math.floor(Math.random() * secimSayisi);
+
+  if (!ilkOneri && secilenIndeks >= sonKonuIndeksi) {
+    secilenIndeks += 1;
+  }
+
+  sonKonuIndeksi = secilenIndeks;
+  gosterilenOneriSayisi += 1;
+  konuMetni.textContent = arastirmaKonulari[secilenIndeks];
+  konuSayaci.textContent = `Gösterilen öneri sayısı: ${gosterilenOneriSayisi}`;
+});
+
+konuUretici.hidden = false;
