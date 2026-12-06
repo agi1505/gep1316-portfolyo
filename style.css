@@ -152,3 +152,17 @@ footer { color: var(--muted); border-top: 1px solid #e1d6e9; padding-block: 1.2r
 }
 
 .karanlik-mod tbody tr:nth-child(even) { background: var(--field); }
+
+.alan-hatasi {
+  margin: 0;
+  font-weight: 700;
+  color: #70101d;
+}
+
+.karanlik-mod .alan-hatasi {
+  color: #ffb9bd;
+}
+
+.alan-hatasi:not(:empty) {
+  margin: -.6rem 0 .8rem;
+}

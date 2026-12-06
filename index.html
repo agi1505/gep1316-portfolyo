@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adnan Gürkan İlkehan | Portfolyo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%235b218c%22%2F%3E%3Cpath%20d%3D%22M8%2024l8-16%208%2016M11%2019h10%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -66,14 +67,17 @@
         <h2>İletişim</h2>
         <p id="form-notu">Bu bir deneme formudur. Yıldız (*) zorunlu alanı gösterir. Bilgileriniz gönderilmez.</p>
       </div>
-      <form aria-describedby="form-notu" onsubmit="event.preventDefault(); document.getElementById('form-durum').textContent = 'Deneme tamamlandı. Mesajınız gönderilmedi.';">
+      <form id="iletisim-formu" aria-describedby="form-notu" novalidate>
         <!-- 6. Zorunlu alanlar için görünür yıldızlar. -->
         <label for="ad-soyad">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="ad-soyad" type="text" autocomplete="name" required>
+        <input id="ad-soyad" type="text" autocomplete="name" required aria-describedby="ad-soyad-hata">
+        <p id="ad-soyad-hata" class="alan-hatasi" aria-live="polite"></p>
         <label for="eposta">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="eposta" type="email" autocomplete="email" required>
+        <input id="eposta" type="email" autocomplete="email" required aria-describedby="eposta-hata">
+        <p id="eposta-hata" class="alan-hatasi" aria-live="polite"></p>
         <label for="mesaj">Mesaj <span class="required-mark" aria-hidden="true">*</span></label>
-        <textarea id="mesaj" rows="4" required></textarea>
+        <textarea id="mesaj" rows="4" required aria-describedby="mesaj-hata"></textarea>
+        <p id="mesaj-hata" class="alan-hatasi" aria-live="polite"></p>
         <button class="button" type="submit">Gönder</button>
         <p id="form-durum" role="status"></p>
       </form>
